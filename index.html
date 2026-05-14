@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facilitator Guide — The Science of You · BeautyTech U™</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --magenta:#D840C9;--magenta-dk:#A020A0;--magenta-light:#FDF0FC;
+  --teal:#1A7A6E;--teal-dk:#0F6E56;--teal-light:#E1F5EE;
+  --blue:#185FA5;--blue-dk:#0C447C;--blue-light:#E6F1FB;
+  --near-black:#151C24;--slate:#4C5564;
+  --off-white:#F8F4FF;--border:#E2E0E8;--amber:#854F0B;--amber-light:#FAEEDA;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--off-white);color:var(--near-black);min-height:100vh}
+.site-header{background:var(--near-black);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:2px solid var(--magenta)}
+.btu-wordmark .btu-word{font-size:20px;font-weight:700;color:#fff;letter-spacing:0.04em}
+.btu-wordmark .btu-u{font-size:20px;font-weight:700;color:var(--magenta);letter-spacing:0.04em}
+.btu-wordmark .btu-tm{font-size:11px;color:var(--magenta);vertical-align:super}
+.btu-wordmark .btu-tagline{font-size:8px;color:rgba(255,255,255,0.4);letter-spacing:0.12em;margin-top:3px}
+.header-right{text-align:right}
+.header-right .label{font-size:10px;color:rgba(255,255,255,0.45);letter-spacing:0.08em;text-transform:uppercase}
+.header-right .badge{font-size:12px;color:var(--magenta);font-weight:600;margin-top:2px}
+.tab-nav{background:var(--near-black);padding:0 24px 14px;display:flex;gap:8px;flex-wrap:wrap}
+.tab{padding:8px 16px;border-radius:20px;font-size:11px;font-weight:600;border:1.5px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.45);cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;background:transparent}
+.tab:hover{border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.7)}
+.tab.active{background:var(--magenta);color:#fff;border-color:var(--magenta)}
+.main{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+.panel{display:none}.panel.on{display:block}
+.page-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--near-black);margin-bottom:6px;border-left:3px solid var(--magenta);padding-left:12px}
+.page-sub{font-size:13px;color:var(--slate);padding-left:15px;margin-bottom:1.5rem;line-height:1.5}
+.card{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1rem}
+.card-label{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px}
+.lbl-pink{color:var(--magenta)}
+.lbl-teal{color:var(--teal)}
+.lbl-blue{color:var(--blue)}
+.lbl-slate{color:var(--slate)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:1.25rem}
+.stat-card{background:var(--off-white);border-radius:10px;padding:1rem}
+.stat-label{font-size:11px;color:var(--slate);margin-bottom:4px}
+.stat-val{font-size:22px;font-weight:700;color:var(--near-black)}
+.stat-sub{font-size:11px;color:var(--slate);margin-top:2px}
+.flow-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border)}
+.flow-row:last-child{border-bottom:none}
+.flow-num{width:28px;height:28px;border-radius:50%;background:var(--magenta);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.flow-num.teal{background:var(--teal)}
+.flow-num.blue{background:var(--blue)}
+.flow-content{flex:1}
+.flow-title{font-size:14px;font-weight:600;color:var(--near-black);margin-bottom:2px}
+.flow-sub{font-size:12px;color:var(--slate);line-height:1.5}
+.flow-time{font-size:11px;font-weight:600;color:var(--magenta);margin-top:4px}
+.obj-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)}
+.obj-row:last-child{border-bottom:none}
+.obj-icon{font-size:18px;flex-shrink:0;width:28px;text-align:center;margin-top:2px}
+.obj-content .obj-title{font-size:13px;font-weight:600;color:var(--near-black);margin-bottom:2px}
+.obj-content .obj-sub{font-size:12px;color:var(--slate);line-height:1.5}
+.mod-card{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1rem}
+.mod-header{display:flex;align-items:center;gap:10px;margin-bottom:1rem;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.mod-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.dot-pink{background:var(--magenta)}
+.dot-teal{background:var(--teal)}
+.dot-blue{background:var(--blue)}
+.dot-slate{background:var(--slate)}
+.mod-name{font-size:15px;font-weight:700;color:var(--near-black)}
+.mod-time{font-size:11px;color:var(--slate);margin-left:auto}
+.mod-section{margin-bottom:12px}
+.mod-section-title{font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--slate);margin-bottom:6px}
+.mod-section-body{font-size:13px;color:var(--near-black);line-height:1.6}
+.highlight{border-radius:8px;padding:10px 14px;font-size:12px;line-height:1.6;margin-top:8px}
+.h-pink{background:var(--magenta-light);color:var(--magenta-dk)}
+.h-teal{background:var(--teal-light);color:var(--teal-dk)}
+.h-blue{background:var(--blue-light);color:var(--blue-dk)}
+.h-amber{background:var(--amber-light);color:var(--amber)}
+.q-block{padding:10px 0;border-bottom:1px solid var(--border)}
+.q-block:last-child{border-bottom:none}
+.q-module{font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--magenta);margin-bottom:6px}
+.q-module.teal{color:var(--teal)}
+.q-module.blue{color:var(--blue)}
+.q-text{font-size:13px;color:var(--near-black);line-height:1.6;padding-left:12px;border-left:2px solid var(--border);margin-bottom:4px}
+.std-row{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.std-row:last-child{border-bottom:none}
+.std-tag{font-size:10px;font-weight:600;background:var(--blue-light);color:var(--blue-dk);padding:3px 8px;border-radius:6px;white-space:nowrap;flex-shrink:0;margin-top:2px}
+.std-text{font-size:12px;color:var(--slate);line-height:1.5}
+.grade-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.grade-row:last-child{border-bottom:none}
+.grade-badge{font-size:10px;font-weight:600;padding:3px 10px;border-radius:10px;white-space:nowrap;flex-shrink:0}
+.gb-ms{background:#EEEDFE;color:#3C3489}
+.gb-hs{background:var(--amber-light);color:var(--amber)}
+.gb-all{background:var(--teal-light);color:var(--teal-dk)}
+.grade-content .grade-title{font-size:13px;font-weight:600;color:var(--near-black);margin-bottom:4px}
+.grade-content .grade-sub{font-size:12px;color:var(--slate);line-height:1.5}
+.tip-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.tip-row:last-child{border-bottom:none}
+.tip-icon{font-size:20px;flex-shrink:0;width:30px;text-align:center}
+.tip-content .tip-title{font-size:13px;font-weight:600;color:var(--near-black);margin-bottom:3px}
+.tip-content .tip-sub{font-size:12px;color:var(--slate);line-height:1.6}
+.alert{background:var(--off-white);border-left:3px solid var(--magenta);border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:1.25rem;font-size:13px;color:var(--near-black);line-height:1.6}
+.alert strong{font-weight:600}
+.btu-footer{background:var(--near-black);border-radius:12px;padding:1rem 1.25rem;display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;flex-wrap:wrap;gap:10px}
+.btu-footer p{font-size:12px;color:rgba(255,255,255,0.4)}
+.btu-footer a{color:var(--magenta);font-size:12px;text-decoration:none;font-weight:600}
+.divider{border:none;border-top:1px solid var(--border);margin:1.25rem 0}
+@media(max-width:500px){
+  .main{padding:20px 14px 60px}
+  .site-header{padding:12px 16px}
+  .stat-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="btu-wordmark">
+    <div><span class="btu-word">BEAUTYTECH</span><span class="btu-u"> U</span><span class="btu-tm">&#x2122;</span></div>
+    <div class="btu-tagline">AI &middot; BEAUTY &middot; ENTREPRENEURSHIP</div>
+  </div>
+  <div class="header-right">
+    <div class="label">Facilitator Guide</div>
+    <div class="badge">For Educators Only &#x1F512;</div>
+  </div>
+</header>
+
+<div class="tab-nav">
+  <div class="tab active" onclick="showPanel('overview',this)">Session overview</div>
+  <div class="tab" onclick="showPanel('modules',this)">Module guide</div>
+  <div class="tab" onclick="showPanel('discussion',this)">Discussion prompts</div>
+  <div class="tab" onclick="showPanel('standards',this)">Standards alignment</div>
+  <div class="tab" onclick="showPanel('tips',this)">Facilitation tips</div>
+</div>
+
+<main class="main">
+
+  <!-- OVERVIEW -->
+  <div class="panel on" id="panel-overview">
+    <div class="page-title">Session Overview</div>
+    <div class="page-sub">The Science of You &mdash; BeautyTech U&#x2122; K&#8211;12 Edition</div>
+
+    <div class="alert">
+      <strong>Before you begin:</strong> Test the app at <a href="https://beautytechuk12.netlify.app" target="_blank" style="color:var(--magenta)">beautytechuk12.netlify.app</a> on the device you&rsquo;ll use. Ensure Wi-Fi is active. Print or download the 26-page workbook in advance for offline use.
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total session time</div>
+        <div class="stat-val">90&ndash;120 min</div>
+        <div class="stat-sub">All 4 modules back to back</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Recommended group size</div>
+        <div class="stat-val">10&ndash;30</div>
+        <div class="stat-sub">Students per session</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Grade bands</div>
+        <div class="stat-val">6&ndash;12</div>
+        <div class="stat-sub">Middle through high school</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Materials needed</div>
+        <div class="stat-val">Device + Wi-Fi</div>
+        <div class="stat-sub">Workbook optional (printable)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label lbl-pink">Learning objectives</div>
+      <div class="obj-row">
+        <div class="obj-icon">&#x1F9EA;</div>
+        <div class="obj-content">
+          <div class="obj-title">Science</div>
+          <div class="obj-sub">Students understand that hair care is rooted in chemistry &mdash; porosity, curl pattern, and ingredient science are real biology.</div>
+        </div>
+      </div>
+      <div class="obj-row">
+        <div class="obj-icon">&#x1F4F1;</div>
+        <div class="obj-content">
+          <div class="obj-title">Technology</div>
+          <div class="obj-sub">Students experience AI as a tool that works for them &mdash; analyzing their data and building personalized recommendations.</div>
+        </div>
+      </div>
+      <div class="obj-row">
+        <div class="obj-icon">&#x1F680;</div>
+        <div class="obj-content">
+          <div class="obj-title">Entrepreneurship</div>
+          <div class="obj-sub">Students pitch an original product idea and understand how problems become businesses.</div>
+        </div>
+      </div>
+      <div class="obj-row">
+        <div class="obj-icon">&#x1F49C;</div>
+        <div class="obj-content">
+          <div class="obj-title">Identity</div>
+          <div class="obj-sub">Students see themselves as innovators, scientists, and builders &mdash; not just consumers of beauty.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label lbl-slate">Session flow</div>
+      <div class="flow-row">
+        <div class="flow-num">&#x2605;</div>
+        <div class="flow-content">
+          <div class="flow-title">Welcome + name capture</div>
+          <div class="flow-sub">Students enter their name in the app. Introduce yourself, BeautyTech U&#x2122;, and frame the session. Ask: &ldquo;Who uses hair products every day?&rdquo;</div>
+          <div class="flow-time">5 min</div>
+        </div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-num">1</div>
+        <div class="flow-content">
+          <div class="flow-title">Module 1 &mdash; HairID&#x2122; AI scan</div>
+          <div class="flow-sub">Students complete hair analysis. Share and discuss discoveries as a group. Reflection screen before moving on.</div>
+          <div class="flow-time">30&ndash;50 min</div>
+        </div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-num teal">2</div>
+        <div class="flow-content">
+          <div class="flow-title">Module 2 &mdash; Formulery&#x2122; lab</div>
+          <div class="flow-sub">Students build a formula using their HairID&#x2122; results. Introduce cosmetic chemistry concepts. Reflection screen before moving on.</div>
+          <div class="flow-time">10&ndash;30 min</div>
+        </div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-num blue">3</div>
+        <div class="flow-content">
+          <div class="flow-title">Module 3 &mdash; Build it</div>
+          <div class="flow-sub">Students ideate and pitch a product or tech tool. Share ideas with the group. Reflection screen before moving on.</div>
+          <div class="flow-time">50&ndash;65 min</div>
+        </div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-num" style="background:var(--slate)">4</div>
+        <div class="flow-content">
+          <div class="flow-title">Module 4 &mdash; Workbook + close</div>
+          <div class="flow-sub">Students download or receive workbook. Share BTU waitlist. Closing reflection. Direct to BeautyTech U&#x2122; tab.</div>
+          <div class="flow-time">10 min</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULES -->
+  <div class="panel" id="panel-modules">
+    <div class="page-title">Module Guide</div>
+    <div class="page-sub">What to do and say in each module</div>
+
+    <div class="mod-card">
+      <div class="mod-header">
+        <div class="mod-dot dot-pink"></div>
+        <div class="mod-name">Module 1 &mdash; HairID&#x2122; AI scan</div>
+        <div class="mod-time">30&ndash;50 min</div>
+      </div>
+      <div class="mod-section">
+        <div class="mod-section-title">What students do</div>
+        <div class="mod-section-body">Complete the MYAVANA HairID&#x2122; analysis by answering questions about their hair texture, thickness, and history. The AI builds a personalized hair profile with product and routine recommendations.</div>
+      </div>
+      <div class="mod-section">
+        <div class="mod-section-title">What you do</div>
+        <div class="mod-section-body">Circulate and help students who are unsure about hair terminology. After scans, bring the group together: &ldquo;Who found out something surprising about their hair?&rdquo; Use this to launch into porosity and curl pattern concepts before Module 2.</div>
+      </div>
+      <div class="highlight h-pink">&#x1F4A1; <strong>Key talking point:</strong> This AI was built by a Black woman &mdash; Candice Mitchell, founder of MYAVANA. Science and tech that serves us comes from people who look like us.</div>
+    </div>
+
+    <div class="mod-card">
+      <div class="mod-header">
+        <div class="mod-dot dot-teal"></div>
+        <div class="mod-name">Module 2 &mdash; Formulery&#x2122; lab</div>
+        <div class="mod-time">10&ndash;30 min</div>
+      </div>
+      <div class="mod-section">
+        <div class="mod-section-title">What students do</div>
+        <div class="mod-section-body">Build a real hair care formula by selecting a goal, a base ingredient, and up to 2 active ingredients. The app generates their personalized formula card.</div>
+      </div>
+      <div class="mod-section">
+        <div class="mod-section-title">What you do</div>
+        <div class="mod-section-body">Explain that every product they use was formulated by someone &mdash; a cosmetic chemist. Ask: &ldquo;What if that person was you?&rdquo; For grades 6&ndash;8, keep it simple. For grades 9&ndash;12, dive into the actives and why each ingredient does what it does.</div>
+      </div>
+      <div class="highlight h-teal">&#x1F4A1; <strong>Key talking point:</strong> Formulery&#x2122; was built by Tricelle Gray, a Black woman founder. The beauty industry needs more chemists who understand our hair.</div>
+    </div>
+
+    <div class="mod-card">
+      <div class="mod-header">
+        <div class="mod-dot dot-blue"></div>
+        <div class="mod-name">Module 3 &mdash; Build it</div>
+        <div class="mod-time">50&ndash;65 min</div>
+      </div>
+      <div class="mod-section">
+        <div class="mod-section-title">What students do</div>
+        <div class="mod-section-body">Identify a problem in the beauty industry, choose a solution type, name their idea, and pitch it in one sentence. All ideas are submitted and shown to the group.</div>
+      </div>
+      <div class="mod-section">
+        <div class="mod-section-title">What you do</div>
+        <div class="mod-section-body">This is the highest energy module &mdash; lean into it. Read ideas aloud as they come in. Celebrate every submission. Connect the problem to their own life: &ldquo;Has this ever happened to you?&rdquo;</div>
+      </div>
+      <div class="highlight h-blue">&#x1F4A1; <strong>Key talking point:</strong> Every business started with someone noticing a problem. The Beauty Genie&#174; started because Ebony couldn&rsquo;t find her hair products on campus. What&rsquo;s your version of that story?</div>
+    </div>
+
+    <div class="mod-card">
+      <div class="mod-header">
+        <div class="mod-dot dot-slate"></div>
+        <div class="mod-name">Module 4 &mdash; My Workbook</div>
+        <div class="mod-time">10 min</div>
+      </div>
+      <div class="mod-section">
+        <div class="mod-section-title">What students do</div>
+        <div class="mod-section-body">Download the 26-page Science of You workbook &mdash; K&#8211;12 edition. Students keep this as a reference and reflection tool beyond the session.</div>
+      </div>
+      <div class="mod-section">
+        <div class="mod-section-title">What you do</div>
+        <div class="mod-section-body">Walk students to the BeautyTech U&#x2122; tab. Share the waitlist link. Ask the closing reflection question and give students a moment to respond before dismissing.</div>
+      </div>
+      <div class="highlight h-amber">&#x1F4A1; <strong>Always close with:</strong> &ldquo;This curriculum is coming to college campuses. If you want to keep going &mdash; bit.ly/BTUwaitlist2026 is how.&rdquo;</div>
+    </div>
+  </div>
+
+  <!-- DISCUSSION -->
+  <div class="panel" id="panel-discussion">
+    <div class="page-title">Discussion Prompts</div>
+    <div class="page-sub">Use these before, during, and after each module to anchor learning</div>
+
+    <div class="card">
+      <div class="card-label lbl-pink">Module 1 &mdash; HairID&#x2122;</div>
+      <div class="q-block">
+        <div class="q-module">Before scan</div>
+        <div class="q-text">How many of you use at least 3 hair products? Where did you learn what products to use?</div>
+        <div class="q-text">Do you know your hair type or porosity? How did you find out?</div>
+      </div>
+      <div class="q-block">
+        <div class="q-module">After scan</div>
+        <div class="q-text">What surprised you most about what the AI told you?</div>
+        <div class="q-text">How is this different from just Googling &ldquo;hair products for my hair type&rdquo;?</div>
+        <div class="q-text">What does it mean that this AI was built by a Black woman specifically for us?</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label lbl-teal">Module 2 &mdash; Formulery&#x2122;</div>
+      <div class="q-block">
+        <div class="q-module teal">Before formula building</div>
+        <div class="q-text">Has anyone ever read the ingredients on the back of a hair product? What did you notice?</div>
+        <div class="q-text">If you could make your own hair product, what would it do that nothing on the market does?</div>
+      </div>
+      <div class="q-block">
+        <div class="q-module teal">After formula building</div>
+        <div class="q-text">How does it feel to know you just did what a cosmetic chemist does?</div>
+        <div class="q-text">What subject in school would help you get better at this &mdash; biology, chemistry, both?</div>
+        <div class="q-text">What would you name your formula?</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label lbl-blue">Module 3 &mdash; Build it</div>
+      <div class="q-block">
+        <div class="q-module blue">Before ideation</div>
+        <div class="q-text">What&rsquo;s a problem you have with your hair or beauty routine that no product has solved?</div>
+        <div class="q-text">If you had $1 million to build anything for the beauty industry, what would it be?</div>
+      </div>
+      <div class="q-block">
+        <div class="q-module blue">After pitches</div>
+        <div class="q-text">Which idea submitted today do you think could be a real business? Why?</div>
+        <div class="q-text">What would you need to learn to actually build your idea?</div>
+        <div class="q-text">Did anyone here just describe their future career without realizing it?</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label lbl-slate">Closing reflection &mdash; all modules</div>
+      <div class="q-block">
+        <div class="q-module">Session close</div>
+        <div class="q-text">Before today, did you think of beauty as science? What changed?</div>
+        <div class="q-text">What career did you learn about today that you didn&rsquo;t know existed?</div>
+        <div class="q-text">If BeautyTech U&#x2122; came to your school, what track would you choose first?</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STANDARDS -->
+  <div class="panel" id="panel-standards">
+    <div class="page-title">Standards Alignment</div>
+    <div class="page-sub">STEM / STEAM + grade band recommendations</div>
+
+    <div class="card">
+      <div class="card-label lbl-blue">STEM / STEAM alignment</div>
+      <div class="std-row">
+        <div class="std-tag">NGSS MS-PS1</div>
+        <div class="std-text">Module 2 &mdash; Formulery&#x2122; lab aligns with middle school physical science: properties of matter and chemical reactions applied to cosmetic formulation.</div>
+      </div>
+      <div class="std-row">
+        <div class="std-tag">NGSS HS-LS1</div>
+        <div class="std-text">Module 1 &mdash; HairID&#x2122; connects to biology: structure and function of biological molecules (keratin, hair follicle biology, porosity as a physical property).</div>
+      </div>
+      <div class="std-row">
+        <div class="std-tag">CSTA K-12 CS</div>
+        <div class="std-text">Module 1 &mdash; AI literacy standard: students interact with a real AI system, observe how it processes input and generates personalized output.</div>
+      </div>
+      <div class="std-row">
+        <div class="std-tag">CCSS Math MP.4</div>
+        <div class="std-text">Module 2 &mdash; Model with mathematics: students apply mathematical thinking when selecting ingredient ratios and understanding formulation percentages.</div>
+      </div>
+      <div class="std-row">
+        <div class="std-tag">CCSS ELA SL.4</div>
+        <div class="std-text">Module 3 &mdash; Build it: students present ideas clearly and concisely in a one-sentence pitch &mdash; a speaking and listening standard at all grade bands.</div>
+      </div>
+      <div class="std-row">
+        <div class="std-tag">NFTE</div>
+        <div class="std-text">Module 3 aligns with NFTE (Network for Teaching Entrepreneurship) standards: problem identification, opportunity recognition, and value proposition development.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label lbl-teal">Grade band recommendations</div>
+      <div class="grade-row">
+        <div class="grade-badge gb-ms">Grades 6&ndash;8</div>
+        <div class="grade-content">
+          <div class="grade-title">Middle school</div>
+          <div class="grade-sub">Focus on Modules 1 and 2. Keep chemistry concepts accessible &mdash; emphasize ingredients by name and purpose, not molecular structure. Use Build It as a creative exercise with less business framing.</div>
+        </div>
+      </div>
+      <div class="grade-row">
+        <div class="grade-badge gb-hs">Grades 9&ndash;12</div>
+        <div class="grade-content">
+          <div class="grade-title">High school</div>
+          <div class="grade-sub">All four modules at full depth. Introduce pH, emulsification, and surfactant concepts in Module 2. In Module 3, push students to articulate a business model, not just a product idea.</div>
+        </div>
+      </div>
+      <div class="grade-row">
+        <div class="grade-badge gb-all">All grades</div>
+        <div class="grade-content">
+          <div class="grade-title">After-school / enrichment programs</div>
+          <div class="grade-sub">All modules work well in enrichment contexts. Extend Build It into a multi-session pitch competition if time allows. The 26-page workbook is designed for take-home completion.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="panel" id="panel-tips">
+    <div class="page-title">Facilitation Tips</div>
+    <div class="page-sub">What to know before you walk in the room</div>
+
+    <div class="card">
+      <div class="card-label lbl-pink">Before the session</div>
+      <div class="tip-row">
+        <div class="tip-icon">&#x1F4F6;</div>
+        <div class="tip-content">
+          <div class="tip-title">Tech check first</div>
+          <div class="tip-sub">Always test Wi-Fi and device compatibility before students arrive. The HairID&#x2122; scan requires a live internet connection. Have a backup plan if connectivity fails &mdash; use discussion prompts and workbook offline.</div>
+        </div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-icon">&#x1F4C4;</div>
+        <div class="tip-content">
+          <div class="tip-title">Print workbooks if possible</div>
+          <div class="tip-sub">The 26-page workbook downloads as a PDF. Printing copies in advance removes a step for students and ensures they leave with something physical.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label lbl-teal">During the session</div>
+      <div class="tip-row">
+        <div class="tip-icon">&#x23F1;&#xFE0F;</div>
+        <div class="tip-content">
+          <div class="tip-title">Time management</div>
+          <div class="tip-sub">Module 1 tends to run long &mdash; students love the AI scan. Set a visible timer. If running short, compress Module 3 rather than cutting it &mdash; the entrepreneurship moment is too important to skip.</div>
+        </div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-icon">&#x1F91D;</div>
+        <div class="tip-content">
+          <div class="tip-title">Group vs individual</div>
+          <div class="tip-sub">For groups over 20, consider doing Module 1 as a demo on a projected screen, then letting students complete their own scans. Module 3 works well in pairs for younger groups.</div>
+        </div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-icon">&#x1F49C;</div>
+        <div class="tip-content">
+          <div class="tip-title">Cultural grounding</div>
+          <div class="tip-sub">Name the founders throughout &mdash; Candice Mitchell (MYAVANA), Tricelle Gray (Formulery&#x2122;), Ebony Karim (The Beauty Genie&#174; / BeautyTech U&#x2122;). These are Black women building the technology these students are using. Say it out loud every time.</div>
+        </div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-icon">&#x1F393;</div>
+        <div class="tip-content">
+          <div class="tip-title">For all gender expressions</div>
+          <div class="tip-sub">The app works for all hair types. Reframe as &ldquo;hair science and product development&rdquo; &mdash; the chemistry and entrepreneurship modules land for everyone regardless of gender expression.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label lbl-slate">Closing every session</div>
+      <div class="tip-row">
+        <div class="tip-icon">&#x1F517;</div>
+        <div class="tip-content">
+          <div class="tip-title">Always close with the BTU waitlist</div>
+          <div class="tip-sub">Every session ends with: &ldquo;This curriculum is coming to college campuses. If you want to keep going, this is how.&rdquo; Then share: <strong>bit.ly/BTUwaitlist2026</strong></div>
+        </div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-icon">&#x1F4F8;</div>
+        <div class="tip-content">
+          <div class="tip-title">Document the session</div>
+          <div class="tip-sub">If permission allows, capture photos or video of students engaging. This content is powerful for BTU marketing, grant reporting, and social media. Always get facilitator and parent permission first.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="btu-footer">
+    <p>BeautyTech U&#x2122; &middot; The Science of You &middot; K&#8211;12 Facilitator Guide</p>
+    <a href="https://bit.ly/BTUwaitlist2026" target="_blank">bit.ly/BTUwaitlist2026 &rarr;</a>
+  </div>
+
+</main>
+
+<script>
+function showPanel(id, el) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('on');
+  el.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
